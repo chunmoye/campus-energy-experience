@@ -1,0 +1,1108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173b37">
+<meta name="description" content="使用示例数据体验教学楼能耗查询、定额审批与故障维修。">
+<title>高校教学楼能耗管理 · 体验版</title>
+<style>
+:root{color-scheme:light;--ink:#182b29;--muted:#536663;--deep:#173b37;--accent:#0e6b58;--light:#e9f4ef;--page:#f3f6f4;--line:#dbe5df;--paper:#fff;--warm:#8a4910;--warm-bg:#fff1db;--red:#982d27;--red-bg:#fbece8;--radius:16px;font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);min-width:300px;line-height:1.55}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:0}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #328cdb;outline-offset:2px}
+[hidden]{display:none!important}
+.topbar{background:var(--deep);color:white}
+.top-inner,.layout{max-width:1176px;margin:auto;padding-inline:28px}
+.top-inner{min-height:77px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-icon{background:#d7f2e2;color:#155448;border-radius:12px;width:40px;height:40px;display:grid;place-items:center;font-size:26px;flex:0 0 auto}
+.brand strong{font-size:1.06rem;display:block;letter-spacing:.045em}
+.brand small{font-size:.81rem;color:#d1e7dc;display:block}
+.role-field{display:flex;gap:9px;align-items:center;flex:none}
+.role-field label{font-size:.875rem;color:#d1e7dc}
+.role-field select{background-color:#244d46;color:white;border-color:#557770}
+nav{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:24px;padding:10px 0 0}
+nav button{position:relative;min-height:48px;padding:0 17px;border-radius:8px 8px 0 0;background:transparent;color:var(--muted);font-size:.92rem;white-space:nowrap;font-weight:600}
+nav button:hover{background:#e4ede7}
+nav button[aria-current="page"]{color:#075744;background:#e5f0e8}
+nav button[aria-current="page"]::after{content:"";height:3px;background:var(--accent);position:absolute;bottom:0;left:10px;right:10px;border-radius:2px 2px 0 0}
+.nav-count{margin-left:5px;font:700 .79rem system-ui;color:var(--warm);background:var(--warm-bg);padding:2px 6px;border-radius:8px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.5rem,4.8vw,2.12rem);letter-spacing:-.035em;line-height:1.25}
+h2{font-size:1.16rem;letter-spacing:-.025em}
+h3{font-size:1rem}
+.page-head{display:flex;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:17px}
+.page-sub{color:var(--muted);font-size:.92rem;margin-top:5px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.stack>*+*{margin-top:14px}
+.gap-top{margin-top:16px}
+.filter{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.filter .grow{flex:1 1 170px}
+.field{display:grid;gap:5px;color:var(--muted);font-size:.875rem;font-weight:600;min-width:0}
+.field .hint{font-weight:400;font-size:.875rem}
+select,input,textarea{border-radius:9px;background:#fff;border:1px solid #b9cbc2;min-height:44px;padding:8px 11px;min-width:0;width:100%;font-size:1rem;color:var(--ink)}
+textarea{resize:vertical;min-height:96px}
+.primary,.secondary,.danger,.text-button,.icon-button{border-radius:9px;min-height:44px;padding:8px 14px;font-weight:650;font-size:.9rem;white-space:nowrap}
+.download{display:inline-flex;align-items:center;text-decoration:none}
+.primary{background:var(--accent);color:white}
+.primary:hover{background:#095344}
+.secondary{background:#f2f8f4;color:#155548;border:1px solid #c3dbce}
+.secondary:hover{background:#e3f2e9}
+.danger{background:var(--red-bg);color:var(--red);border:1px solid #efcdc7}
+.text-button,.icon-button{background:transparent;color:#155548}
+.text-button:hover,.icon-button:hover{background:var(--light)}
+.icon-button{font-size:1.5rem;min-width:44px;padding:0 10px}
+.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.split{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.muted{color:var(--muted);font-size:.875rem}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.metric{padding:16px 18px;min-height:110px}
+.metric.hot{background:var(--deep);border-color:var(--deep);color:white}
+.metric-name{font-size:.875rem;color:var(--muted);font-weight:650}
+.metric.hot .metric-name,.metric.hot .unit{color:#d3e7df}
+.metric strong{display:block;font-size:clamp(1.35rem,4.45vw,2.08rem);font-variant-numeric:tabular-nums;line-height:1.24;margin-top:6px;overflow-wrap:anywhere}
+.unit{font-size:.78rem;color:var(--muted);font-weight:500;margin-left:4px}
+.overview-grid{display:grid;grid-template-columns:1.38fr 1fr;gap:14px;align-items:start}
+.chart{display:grid;gap:13px;margin-top:15px}
+.chart-row{display:grid;grid-template-columns:30px minmax(0,1fr) 78px;align-items:center;gap:9px;font-size:.89rem}
+.chart-value{text-align:right;font-variant-numeric:tabular-nums}
+.track{height:13px;background:#e8efeb;border-radius:100px;overflow:hidden}
+.bar{height:100%;background:#177c65;border-radius:100px}
+.bar.over{background:#ae671d}
+.room-list{display:grid;gap:10px;margin-top:12px}
+.room{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:11px 12px}
+.room:hover{border-color:#85b1a2;background:#f7fbf8}
+.room strong,.room span{display:block}
+.room-data{text-align:right;flex:none;font-variant-numeric:tabular-nums}
+.tag{display:inline-flex;align-items:center;border-radius:100px;padding:3px 8px;background:var(--light);color:#155548;font-size:.82rem;font-weight:650;white-space:nowrap}
+.tag.warn{background:var(--warm-bg);color:var(--warm)}
+.tag.dim{background:#eff3f0;color:#566862}
+.device,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.device>div,.row>div{min-width:0}
+.device:first-of-type,.row:first-of-type{margin-top:12px}
+.device .actions{flex-wrap:nowrap}
+.item-heading{margin-bottom:5px}
+.data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.data-grid>.panel{min-width:0}
+.wide{grid-column:1/-1}
+.message{overflow-wrap:anywhere}
+.empty{color:var(--muted);padding:14px 0}
+.rule{padding-block:14px;border-bottom:1px solid var(--line)}
+.rule:last-child{border-bottom:0;padding-bottom:0}
+.guide{background:#e6f0e9;border:1px solid #cee3d4;color:#254e43;border-radius:12px;padding:11px 13px;font-size:.91rem;margin-bottom:14px}
+.error{color:var(--red);font-size:.9rem;font-weight:600}
+footer{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:.83rem;padding-block:10px}
+.toast{position:fixed;z-index:5;bottom:14px;left:50%;transform:translateX(-50%);max-width:calc(100% - 26px);width:max-content;color:white;background:#153d35;border-radius:11px;padding:10px 15px;box-shadow:0 6px 28px #102c2a32}
+.toast:empty{display:none}
+.overlay{position:fixed;inset:0;background:#0d26297c;z-index:4;display:grid;place-items:center;padding:14px}
+.dialog{width:min(100%,520px);max-height:90vh;overflow:auto;overscroll-behavior:contain;border-radius:18px;background:#fff;box-shadow:0 25px 75px #102c2a4d;padding:17px}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.dialog ul{margin:5px 0 0;padding:0;list-style:none}
+.dialog textarea[readonly]{min-height:130px}
+.dialog-form{display:grid;gap:12px}
+.dialog-form .actions{justify-content:flex-end}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.repair-photo{max-width:100%;max-height:230px;border-radius:10px;display:block;margin-top:6px}
+.journey-bar,.journey-card{border:1px solid #cadfd3;border-radius:var(--radius);margin-bottom:18px;padding:12px 15px;background:#e9f4ef}
+.journey-bar{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.journey-bar h2,.journey-card h2{font-size:1.05rem}
+.journey-bar .secondary{background:#fff}
+.journey-card .split{gap:6px 12px}
+.journey-card .text-button{padding-inline:8px}
+.journey-card .journey-steps{display:flex;flex-wrap:wrap;list-style:none;padding:0;margin:6px 0 10px;gap:6px}
+.journey-steps li{display:flex;align-items:center;gap:4px;background:#f8fcf9;color:#38534a;border:1px solid transparent;border-radius:8px;padding:4px 6px;font-size:.84rem;font-weight:650}
+.journey-steps li span{display:grid;place-items:center;border-radius:50%;background:#e0ece4;min-width:18px;height:18px;font-size:.74rem}
+.journey-steps .complete{color:#1c5c46;background:#e1f0e6}
+.journey-steps [aria-current="step"]{background:var(--deep);color:#fff}
+.journey-steps [aria-current="step"] span{background:#fff;color:var(--deep)}
+.journey-target{overflow-wrap:anywhere;margin-bottom:4px}
+.job-row .actions{flex:0 0 auto}
+.return-note{color:var(--warm);font-size:.9rem;margin-top:4px}
+@media(max-width:740px){.top-inner,.layout{padding-inline:16px}.brand small{font-size:.75rem}.top-inner{min-height:63px}.overview-grid,.data-grid{grid-template-columns:1fr}.metrics{gap:8px}.metric{padding:12px;min-height:92px}.panel{padding:14px}nav{margin-bottom:17px}nav button{flex:1 1 0;padding-inline:6px}}
+@media(max-width:430px){.top-inner,.layout{padding-inline:12px}.brand{gap:7px}.brand-icon{width:32px;height:32px;border-radius:8px;font-size:21px}.brand strong{font-size:.96rem}.role-field label{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}.role-field select{padding-inline:6px}.filter .field{flex:1 1 calc(50% - 10px)}.filter .grow{flex:1 1 calc(50% - 10px)}.filter button{margin-left:auto}.metric .unit{display:block;margin:3px 0 0}.metric-name{font-size:.82rem}.page-head{align-items:flex-start}.page-head .secondary{padding-inline:9px}.chart-row{grid-template-columns:30px minmax(0,1fr) 72px}.nav-count{padding-inline:4px;margin-left:3px}}
+@media(max-width:360px){nav{gap:2px}nav button{min-width:0;font-size:.85rem;padding-inline:2px}.nav-count{position:absolute;top:0;right:0;font-size:.68rem}}
+@media(max-width:430px){.journey-bar,.journey-card{padding:10px 12px}.journey-bar .secondary{padding-inline:9px}.job-row{align-items:flex-start}.job-row .actions{flex-direction:column;align-items:flex-end}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="top-inner">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">▥</span><div><strong>教学楼能耗管理</strong><small>体验版 · 示例数据</small></div></div>
+    <div class="role-field"><label for="role">体验角色</label><select id="role"><option value="admin">管理者</option><option value="owner">空间负责人</option><option value="tech">维修科</option></select></div>
+  </div>
+</header>
+<div class="layout">
+  <nav id="nav" aria-label="业务模块"></nav>
+  <section id="journey" aria-label="流程体验"></section>
+  <main id="main"></main>
+  <footer><span>体验版 · 示例数据与模拟设备 · 记录仅保存在当前浏览器</span><button id="reset" type="button" class="text-button">重置示例</button></footer>
+</div>
+<div id="notice" class="toast" role="status" aria-live="polite"></div>
+<div id="overlay" class="overlay" hidden>
+  <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabindex="-1">
+    <div class="dialog-head"><h2 id="dialog-title"></h2><button type="button" class="icon-button" data-action="close" aria-label="关闭窗口">×</button></div>
+    <div id="dialog-body"></div>
+  </section>
+</div>
+<script>
+'use strict';
+
+const STORAGE_KEY = 'campus-energy-experience-v1';
+const sampleStart = '2026-11-01';
+const sampleEnd = '2026-11-30';
+const buildings = ['A', 'B', 'C', 'D'];
+const spaceTypes = ['普通教室', '机房', '会议室', '办公室', '公共空间'];
+const deviceTypes = ['照明', '空调', '多媒体', '电表'];
+const quotaDefaults = {'普通教室': 360, '机房': 780, '会议室': 290, '办公室': 210, '公共空间': 250};
+const pageNames = {overview:'能耗总览', devices:'设备控制', quotas:'定额管理', inbox:'消息中心', jobs:'维修工单'};
+const rolePages = {admin:['overview','devices','quotas','inbox'], owner:['overview','devices','quotas'], tech:['jobs']};
+const priority = {new:0, review:1, assigned:2, closed:3, dismissed:4};
+const faultLabels = {new:'待确认', assigned:'待维修', review:'待复核', closed:'已结单', dismissed:'已排除'};
+const defaultRules = [
+  {id:'idle',action:'power',type:'all',kind:'all',space:'all',threshold:20,enabled:true},
+  {id:'meter',action:'fault',type:'all',kind:'电表',space:'all',threshold:24,enabled:true}
+];
+const practiceFaultId = 'F-02';
+const scanRoom = 'D201';
+const quotaRoom = 'A101';
+const journeyNames = {repair:'巡检与维修', quota:'定额申请与审批'};
+const app = {
+  role:'admin',
+  page:'overview',
+  filters:{start:sampleStart, end:sampleEnd, building:'all', search:''},
+  data:null,
+  csvUrl:null,
+  dialogTrigger:null,
+  buildFilter:'all',
+  toastTimer:null
+};
+
+const main = document.querySelector('#main');
+const nav = document.querySelector('#nav');
+const journeyPanel = document.querySelector('#journey');
+const roleField = document.querySelector('#role');
+const overlay = document.querySelector('#overlay');
+const dialog = overlay.querySelector('.dialog');
+const dialogBody = document.querySelector('#dialog-body');
+const notice = document.querySelector('#notice');
+const formatted = new Intl.NumberFormat('zh-CN', {maximumFractionDigits:1});
+const format = (value) => formatted.format(value);
+const round = (value) => Math.round(value * 10) / 10;
+const stamp = () => new Date().toLocaleString('zh-CN', {hour12:false});
+const idFor = (prefix) => prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
+  '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+}[char]));
+
+function practiceOrder(id) {
+  const time = id===practiceFaultId ? '示例记录' : stamp();
+  return {
+    id, device:'B104-X', space:'B104', state:'assigned', practice:true, time,
+    description:'空调开机后室温持续偏高，管理者已确认并派单。',
+    history:[{label:'确认并派单',note:'请检查滤网和出风情况。',time}]
+  };
+}
+
+function seed() {
+  const spaces = [
+    ['A101','阶梯教室','普通教室',true,0,25,10.8],
+    ['A202','计算机实验室','机房',false,16,0,28.2],
+    ['B104','多媒体教室','普通教室',false,22,0,15.1],
+    ['B209','教学会议室','会议室',true,0,33,7.4],
+    ['C306','教务办公室','办公室',false,3,0,5.9],
+    ['C101','一层走廊','公共空间',false,0,18,7.1],
+    ['D201','公共机房','机房',true,0,41,25.4],
+    ['D304','研讨教室','普通教室',false,12,0,11.6]
+  ].map(([id,name,type,owned,people,idle,level]) => ({id,name,type,owned,people,idle,level,building:id[0]}));
+  const devices = spaces.flatMap((space, i) => [
+    {id:space.id+'-L',space:space.id,name:'主照明',kind:'照明',model:'LT-24',on:true,protected:false},
+    {id:space.id+'-X',space:space.id,name:space.type==='机房'?'机房空调':'空调',kind:'空调',model:'AC-32',on:i%3!==1,protected:false},
+    {id:space.id+'-M',space:space.id,name:'分项电表',kind:'电表',model:'EM-01',on:true,protected:true,zeroHours:space.id==='D201'?36:0},
+    ...(i===0||i===5 ? [{id:space.id+'-E',space:space.id,name:'应急照明',kind:'照明',model:'EL-01',on:true,protected:true}] : [])
+  ]);
+  return {
+    schema:1, spaces, devices, bases:{...quotaDefaults}, overrides:{A202:815},
+    rules:defaultRules.map((rule)=>({...rule})),
+    requests:[{id:'Q-01',space:'B209',quota:320,before:290,reason:'近期晚间增加集中教研活动，申请提高演示月定额。',state:'new',time:'示例记录'}],
+    faults:[{id:'F-01',device:'C306-M',space:'C306',description:'分项电表连续 26 小时未上传有效读数。',state:'new',time:'示例记录'},practiceOrder(practiceFaultId)],
+    logs:[], practiceReady:true, journey:{}
+  };
+}
+
+function loadData() {
+  try {
+    const value = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (value?.schema === 1 && Array.isArray(value.spaces) && Array.isArray(value.logs)) return value;
+  } catch {
+    // The sample remains usable when browser storage is unavailable.
+  }
+  return seed();
+}
+
+function flash(message) {
+  clearTimeout(app.toastTimer);
+  notice.textContent = message;
+  app.toastTimer = setTimeout(() => {notice.textContent = '';}, 4300);
+}
+
+function save(message) {
+  const saved = persist();
+  flash(saved ? message : message + ' 浏览器存储不可用，刷新后可能丢失。');
+}
+
+function persist() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(app.data));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function prepareSavedData() {
+  if (app.data.practiceReady) return;
+  if (!app.data.faults.some((fault)=>fault.state==='assigned'||fault.id===practiceFaultId)) {
+    app.data.faults.push(practiceOrder(practiceFaultId));
+  }
+  app.data.practiceReady = true;
+  persist();
+}
+
+const bySpace = (id) => app.data.spaces.find((space) => space.id === id);
+const byDevice = (id) => app.data.devices.find((device) => device.id === id);
+const byFault = (id) => app.data.faults.find((fault) => fault.id === id);
+const byRequest = (id) => app.data.requests.find((request) => request.id === id);
+const pendingQuota = (space) => app.data.requests.find((request)=>request.space===space&&request.state==='new');
+const allowed = (space) => space && (app.role === 'admin' || (app.role === 'owner' && space.owned));
+const visibleSpaces = () => app.data.spaces.filter(allowed);
+const quota = (space) => app.data.overrides[space.id] ?? app.data.bases[space.type];
+const tag = (label, style='') => `<span class="tag ${style}">${escapeHtml(label)}</span>`;
+const empty = (message) => `<p class="empty">${escapeHtml(message)}</p>`;
+const options = (choices, selected) => choices.map(([value,label]) => `<option value="${escapeHtml(value)}"${value===selected?' selected':''}>${escapeHtml(label)}</option>`).join('');
+const control = (label, action, id='', kind='secondary') => `<button class="${kind}" type="button" data-action="${action}" data-id="${escapeHtml(id)}">${escapeHtml(label)}</button>`;
+const heading = (title, subtitle='', action='') => `<div class="page-head"><div><h1>${title}</h1>${subtitle?`<p class="page-sub">${subtitle}</p>`:''}</div>${action}</div>`;
+const log = (entry) => app.data.logs.unshift({...entry, time:stamp()});
+
+function periodDays() {
+  const start = Number(app.filters.start.slice(-2));
+  const end = Number(app.filters.end.slice(-2));
+  return Array.from({length:end-start+1}, (_,i) => start+i);
+}
+
+function dailyUse(space, day) {
+  const weekday = (day + 5) % 7;
+  const dailyScale = .83 + ((day * 13 + space.id.charCodeAt(0) + Number(space.id.slice(1))) % 8) / 19;
+  return round(space.level * dailyScale * (weekday > 4 && space.type !== '公共空间' ? .64 : 1));
+}
+
+function energyRows() {
+  const {building,search} = app.filters;
+  const days = periodDays();
+  const query = search.trim().toLowerCase();
+  return visibleSpaces()
+    .filter((space) => building === 'all' || building === space.building)
+    .filter((space) => !query || [space.id,space.name,space.type].some((text) => text.toLowerCase().includes(query)))
+    .map((space) => ({space, use:round(days.reduce((sum,day) => sum+dailyUse(space,day),0)), limit:round(quota(space)*days.length/30)}));
+}
+
+function overview() {
+  const {start,end,building,search} = app.filters;
+  const rows = energyRows();
+  const total = round(rows.reduce((s,r) => s+r.use,0));
+  const limit = round(rows.reduce((s,r) => s+r.limit,0));
+  const over = rows.filter((row) => row.use > row.limit).length;
+  const chart = buildings.filter((b) => rows.some((row) => row.space.building === b)).map((b) => {
+    const group = rows.filter((row) => row.space.building === b);
+    return {
+      name:b+'楼',
+      used:round(group.reduce((s,r) => s+r.use,0)),
+      limit:round(group.reduce((s,r) => s+r.limit,0))
+    };
+  });
+  const scale = Math.max(1,...chart.map((row) => row.used));
+  return heading('能耗总览', app.role==='owner'?'查看本人负责空间的用电与定额。':'示例数据覆盖 2026 年 11 月，可按楼栋和空间查询。', control('导出 CSV','export')) + `
+    <form class="filter panel" id="filters">
+      <label class="field">起始日期<input type="date" name="start" value="${start}" min="${sampleStart}" max="${sampleEnd}" required></label>
+      <label class="field">结束日期<input type="date" name="end" value="${end}" min="${sampleStart}" max="${sampleEnd}" required></label>
+      <label class="field">楼栋<select name="building">${options([['all','全部楼栋'],...buildings.map((b)=>[b,b+'楼'])],building)}</select></label>
+      <label class="field grow">空间<input name="search" value="${escapeHtml(search)}" placeholder="编号、名称或类型" maxlength="30"></label>
+      <button class="primary" type="submit">查询</button>
+      <p class="error" data-error hidden></p>
+    </form>
+    <div class="metrics">
+      <section class="metric panel hot"><p class="metric-name">区间用电</p><strong>${format(total)}<span class="unit">kWh</span></strong></section>
+      <section class="metric panel"><p class="metric-name">区间定额</p><strong>${format(limit)}<span class="unit">kWh</span></strong></section>
+      <section class="metric panel"><p class="metric-name">超定额空间</p><strong>${over}<span class="unit">间</span></strong></section>
+    </div>
+    <div class="overview-grid">
+      <section class="panel"><div class="split"><h2>各楼栋用电</h2><span class="muted">kWh</span></div>
+        ${chart.length ? `<div class="chart">${chart.map((row) => `<div class="chart-row"><span>${row.name}</span><div class="track" title="区间定额 ${format(row.limit)} kWh" aria-hidden="true"><div class="bar ${row.used>row.limit?'over':''}" style="width:${row.used/scale*100}%"></div></div><strong class="chart-value">${format(row.used)}</strong></div>`).join('')}</div>` : empty('没有符合条件的能耗记录。')}
+      </section>
+      <section class="panel"><div class="split"><h2>空间用电</h2><span class="muted">${rows.length} 间</span></div>
+        <div class="room-list">${rows.map(({space,use,limit}) => `<button type="button" class="room" data-action="detail" data-id="${space.id}"><span><strong>${space.id} · ${space.name}</strong><span class="muted">${space.type}</span></span><span class="room-data"><strong>${format(use)} kWh</strong><span class="muted">${use>limit?'超额':'定额'} ${format(use>limit?use-limit:limit)}</span></span></button>`).join('')}</div>
+        ${rows.length?'':empty('试试其他楼栋或空间编号。')}
+      </section>
+    </div>`;
+}
+
+function devicePage() {
+  const spaces = visibleSpaces().filter((space) => app.buildFilter==='all'||app.buildFilter===space.building);
+  const recent = app.data.logs.filter((event) => event.device && allowed(bySpace(byDevice(event.device)?.space))).slice(0,8);
+  return heading('设备控制','通过示例占用数据演示手动开关和智能规则。') + `
+    <p class="guide">模拟操作。应急照明和分项电表属于保护回路。</p>
+    <div class="split gap-top"><label class="field">楼栋<select id="device-building">${options([['all','全部楼栋'],...buildings.map((b)=>[b,b+'楼'])],app.buildFilter)}</select></label>
+    ${app.role==='admin'?`<div class="actions">${control('规则设置','rules')}${control('运行模拟巡检','run-rules','','primary')}</div>`:''}</div>
+    <div class="data-grid gap-top">${spaces.map((space) => `<section class="panel"><div class="split"><h2>${space.id} · ${space.name}</h2>${tag(space.people?`${space.people} 人在用`:`无人 ${space.idle} 分钟`,'dim')}</div>
+      ${app.data.devices.filter((d)=>d.space===space.id).map((device) => `<div class="device"><div><h3>${device.name}</h3><p class="muted">${device.model}${device.protected?' · 保护回路':''}</p></div><div class="actions">${tag(device.on?'开启':'已关',device.on?'':'dim')}${device.protected?'':control(device.on?'关闭':'开启','toggle',device.id)}</div></div>`).join('')}</section>`).join('')}${spaces.length?'':`<section class="panel wide">${empty('该楼栋没有本人负责的空间。')}</section>`}</div>
+    <section class="panel gap-top"><h2>设备操作记录</h2>${recent.map((event) => `<div class="row"><div><p>${escapeHtml(event.message)}</p><p class="muted">${escapeHtml(event.time)}</p></div>${canUndo(event)?control('撤销','undo',event.id):''}</div>`).join('')||empty('还没有设备操作。')}</section>`;
+}
+
+function quotaPage() {
+  const spaces = visibleSpaces();
+  const requests = app.data.requests.filter((request) => allowed(bySpace(request.space)));
+  return heading('定额管理','月定额按功能类型设置，空间专属定额优先。', app.role==='owner'?control('申请定额','request','','primary'):control('类型默认定额','base')) + `
+    <div class="data-grid">
+      <section class="panel"><h2>空间月定额</h2>${spaces.map((space)=>`<div class="row"><div><h3>${space.id} · ${space.name}</h3><p class="muted">${space.type} · ${app.data.overrides[space.id]===undefined?'按类型默认':'空间专属'}</p></div><div class="actions"><strong>${format(quota(space))} kWh</strong>${app.role==='admin'?control('编辑','quota',space.id):''}</div></div>`).join('')}</section>
+      <section class="panel"><h2>定额申请</h2>${requests.map((r)=>`<div class="row message"><div><h3>${r.space} · ${format(r.before)} 到 ${format(r.quota)} kWh</h3><p class="muted">${escapeHtml(r.reason)}</p>${r.reply?`<p class="muted">审批意见：${escapeHtml(r.reply)}</p>`:''}</div><div class="actions">${tag(requestLabel(r),r.state==='new'?'warn':'dim')}${r.state==='new'?(app.role==='admin'?control('审批','approve',r.id):''):control('查看回执','quota-receipt',r.id)}</div></div>`).join('')||empty('暂无定额申请。')}</section>
+    </div>`;
+}
+
+function inbox() {
+  const faults = [...app.data.faults].sort((a,b)=>priority[a.state]-priority[b.state]);
+  const requests = app.data.requests.filter((r)=>r.state==='new');
+  return heading('消息中心','设备异常、维修复核和定额申请集中处理。') + `
+    <div class="data-grid">
+      <section class="panel"><h2>设备异常与维修</h2>${faults.map((f)=>faultRow(f,true)).join('')||empty('暂无设备异常。')}</section>
+      <section class="panel"><h2>待审批定额</h2>${requests.map((r)=>`<div class="row"><div><h3>${r.space} · 申请 ${format(r.quota)} kWh</h3><p class="muted message">${escapeHtml(r.reason)}</p></div>${control('审批','approve',r.id)}</div>`).join('')||empty('暂无待审批申请。')}</section>
+    </div>`;
+}
+
+function requestLabel(request) {
+  return {new:'待审批', approved:'已同意', rejected:'已拒绝'}[request.state];
+}
+
+function faultRow(fault, admin) {
+  const device = byDevice(fault.device);
+  const action = admin || fault.state==='closed' ? ['查看','fault'] :
+    fault.state==='assigned' ? ['填报','fault'] : ['去复核','handoff'];
+  return `<div class="row job-row"><div><h3>${fault.space} · ${escapeHtml(device.name)}</h3>
+    <p class="muted message">${escapeHtml(fault.description)}</p>
+    ${fault.practice?`<span class="muted">练习工单 · ${escapeHtml(fault.id)}</span>`:''}
+    ${fault.state==='assigned'&&fault.returnNote?`<p class="return-note message">退回意见：${escapeHtml(fault.returnNote)}</p>`:''}</div>
+    <div class="actions">${tag(faultLabels[fault.state],fault.state==='new'||fault.state==='review'?'warn':'dim')}${control(...action,fault.id,!admin&&fault.state==='assigned'?'primary':'secondary')}</div></div>`;
+}
+
+function jobPage() {
+  const {faults} = app.data;
+  const active = faults.filter((f)=>f.state==='assigned');
+  const submitted = faults.filter((f)=>['review','closed'].includes(f.state));
+  return heading('维修工单','接收故障派单，填报维修结果并查看复核状态。') + `
+    <div class="data-grid">
+      <section class="panel"><div class="split"><h2>待维修</h2>${control('新增练习工单','practice')}</div>
+        ${active.map((f)=>faultRow(f,false)).join('')||empty('待维修工单已处理完。可以新增一张练习工单继续体验。')}</section>
+      <section class="panel"><h2>已提交</h2>${submitted.map((f)=>faultRow(f,false)).join('')||empty('维修回执提交后会出现在这里。')}</section>
+    </div>`;
+}
+
+function journeyStatus(mode) {
+  const progress = app.data.journey;
+  if (mode==='repair') {
+    const steps = ['模拟巡检','确认派单','提交维修','管理者复核','查看结单'];
+    const fault = byFault(progress.faultId);
+    if (!fault) return {steps, index:0, prompt:'运行 D201 示例巡检，检测电表零读数和无人用电。', action:'运行示例巡检'};
+    const title = `${fault.space} · ${byDevice(fault.device).name} · ${fault.id}`;
+    const next = ({
+      new:[1,'管理者核对异常，然后派给维修科。','去确认派单'],
+      assigned:[2,fault.returnNote?'维修科查看退回意见，补充回执后再次提交。':'维修科填写处理结果，提交维修回执。',fault.returnNote?'去补充维修':'去维修填报'],
+      review:[3,'管理者根据维修说明复核，可通过结单或退回。','去管理者复核'],
+      closed:[4,progress.faultChecked?'已查看结单和完整处理记录。':'打开工单，核对派单、维修和复核记录。','查看结单记录'],
+      dismissed:[0,'本次异常已排除，可以重新巡检演练维修流程。','重新巡检']
+    })[fault.state];
+    return {steps, index:next[0], prompt:next[1], action:next[2], title, done:fault.state==='closed'&&progress.faultChecked};
+  }
+  const steps = ['查看用电','提交申请','管理者审批','核对定额'];
+  const request = byRequest(progress.requestId);
+  const title = quotaRoom+' · '+bySpace(quotaRoom).name;
+  if (!progress.quotaViewed) return {steps, index:0, title, prompt:'先查看 A101 的区间用电和现行月定额。', action:'查看用电与定额'};
+  if ((!request || request.state==='rejected') && pendingQuota(quotaRoom)) {
+    return {steps, index:2, title, prompt:'A101 已有一笔待审批申请，可以接续这一笔。', action:'接续待审批申请'};
+  }
+  if (!request) return {steps, index:1, title, prompt:'空间负责人说明新增用电需求，提出月定额申请。', action:'去填写定额申请'};
+  if (request.state==='new') return {steps, index:2, title, prompt:'管理者查看申请理由和申请定额后审批。', action:'去审批定额'};
+  if (request.state==='rejected') return {steps, index:1, title, prompt:'申请已拒绝。空间负责人可以查看意见并重新提交。', action:'查看意见并重提'};
+  return {steps, index:3, title, prompt:progress.quotaChecked?'已查看审批回执和当前月定额。':'返回空间负责人，核对审批结果和当前月定额。',
+    action:'查看审批回执', done:progress.quotaChecked};
+}
+
+function renderJourney() {
+  const mode = app.data.journey?.mode;
+  if (!mode) {
+    journeyPanel.innerHTML = `<div class="journey-bar"><h2>流程体验</h2><div class="actions">
+      ${control('体验巡检与维修','journey-start','repair')}
+      ${control('体验定额审批','journey-start','quota')}
+    </div></div>`;
+    return;
+  }
+  const {steps,index,title,prompt,action,done} = journeyStatus(mode);
+  journeyPanel.innerHTML = `<div class="journey-card">
+    <div class="split"><h2>${journeyNames[mode]}</h2>${control('收起引导','journey-hide','','text-button')}</div>
+    <ol class="journey-steps" aria-label="流程步骤">${steps.map((label,i)=>`<li ${index===i&&!done?'aria-current="step"':''} class="${i<index||done?'complete':''}"><span>${i+1}</span>${label}</li>`).join('')}</ol>
+    ${title?`<p class="muted journey-target">${escapeHtml(title)}</p>`:''}
+    <div class="split"><p>${prompt}</p><div class="actions">
+      ${done?control('再走一遍','journey-restart',mode):''}
+      ${control(action,'journey-next',mode,done?'secondary':'primary')}
+    </div></div>
+  </div>`;
+}
+
+function showPage(role, page) {
+  if (!overlay.hidden) closeDialog();
+  if (app.role!==role) {
+    app.filters = {start:sampleStart,end:sampleEnd,building:'all',search:''};
+    app.buildFilter = 'all';
+  }
+  app.role = role;
+  app.page = page;
+  render();
+}
+
+function chooseJourney(mode, restart=false) {
+  if (!Object.hasOwn(journeyNames,mode)) return;
+  const progress = app.data.journey ??= {};
+  if (restart && mode==='repair') {
+    delete progress.faultId;
+    delete progress.faultChecked;
+  }
+  if (restart && mode==='quota') {
+    delete progress.requestId;
+    delete progress.quotaViewed;
+    delete progress.quotaChecked;
+  }
+  progress.mode = mode;
+  persist();
+  renderJourney();
+  journeyPanel.querySelector('[data-action="journey-next"]')?.focus();
+}
+
+function advanceJourney(mode) {
+  const progress = app.data.journey;
+  if (!progress || progress.mode!==mode) return;
+  if (mode==='repair') {
+    const fault = byFault(progress.faultId);
+    if (!fault || fault.state==='dismissed') {
+      showPage('admin','devices');
+      app.buildFilter = scanRoom[0];
+      scan(true);
+      return;
+    }
+    const tech = fault.state==='assigned';
+    if (fault.state==='closed') {
+      progress.faultChecked = true;
+      persist();
+    }
+    showPage(tech?'tech':'admin',tech?'jobs':'inbox');
+    faultEditor(fault.id);
+    return;
+  }
+  const request = byRequest(progress.requestId);
+  const pending = (!request || request.state==='rejected') && pendingQuota(quotaRoom);
+  if (!progress.quotaViewed) {
+    progress.quotaViewed = true;
+    persist();
+    app.filters = {start:sampleStart,end:sampleEnd,building:'all',search:''};
+    showPage('owner','overview');
+    detail(quotaRoom);
+  } else if (pending) {
+    progress.requestId = pending.id;
+    persist();
+    showPage('admin','inbox');
+    flash('已接续 A101 现有的待审批申请。');
+    reviewQuota(pending.id);
+  } else if (!request) {
+    showPage('owner','quotas');
+    requestEditor(quotaRoom);
+  } else if (request.state==='new') {
+    showPage('admin','inbox');
+    reviewQuota(request.id);
+  } else {
+    if (request.state==='approved') {
+      progress.quotaChecked = true;
+      persist();
+    }
+    showPage('owner','quotas');
+    quotaReceipt(request.id);
+  }
+}
+
+const renderPages = {overview, devices:devicePage, quotas:quotaPage, inbox, jobs:jobPage};
+
+function render() {
+  const pending = app.data.faults.filter((fault)=>['new','review'].includes(fault.state)).length +
+    app.data.requests.filter((request)=>request.state==='new').length;
+  roleField.value = app.role;
+  nav.innerHTML = rolePages[app.role].map((page) => `<button type="button" data-action="navigate" data-id="${page}" ${app.page===page?'aria-current="page"':''}>${pageNames[page]}${page==='inbox'&&pending?`<span class="nav-count" aria-label="${pending} 条待办">${pending}</span>`:''}</button>`).join('');
+  renderJourney();
+  main.innerHTML = renderPages[app.page]();
+}
+
+function showDialog(title, html) {
+  if (overlay.hidden) {
+    app.dialogTrigger = document.activeElement;
+    document.querySelector('.topbar').inert = true;
+    document.querySelector('.layout').inert = true;
+  }
+  document.querySelector('#dialog-title').textContent = title;
+  dialogBody.innerHTML = html;
+  overlay.hidden = false;
+  dialog.scrollTop = 0;
+  dialog.focus({preventScroll:true});
+}
+
+function closeDialog() {
+  overlay.hidden = true;
+  document.querySelector('.topbar').inert = false;
+  document.querySelector('.layout').inert = false;
+  if (app.csvUrl) URL.revokeObjectURL(app.csvUrl);
+  app.csvUrl = null;
+  const returnTarget = app.dialogTrigger?.isConnected && app.dialogTrigger!==document.body ? app.dialogTrigger :
+    journeyPanel.querySelector('[data-action="journey-next"]') || nav.querySelector('[aria-current]');
+  returnTarget?.focus({preventScroll:true});
+  app.dialogTrigger = null;
+}
+
+function update(message) {
+  const trigger = app.dialogTrigger || document.activeElement;
+  const action = trigger?.dataset.action;
+  const id = trigger?.dataset.id;
+  if (!overlay.hidden) closeDialog();
+  save(message);
+  render();
+  const target = [...document.querySelectorAll('[data-action]')].find((button) =>
+    button.dataset.action===action && button.dataset.id===id);
+  (target || nav.querySelector('[aria-current]'))?.focus({preventScroll:true});
+}
+
+function showError(form, message) {
+  const output = form.querySelector('[data-error]');
+  output.textContent = message;
+  output.hidden = false;
+  output.setAttribute('role','alert');
+}
+
+function editForm(kind, id, markup, submit='保存') {
+  return `<form class="dialog-form" data-form="${kind}" data-id="${escapeHtml(id)}">${markup}
+    <p class="error" data-error hidden></p>
+    <div class="actions">${control('取消','close')}<button class="primary" type="submit">${submit}</button></div></form>`;
+}
+
+function numberField(label, name, value='', step='.1', min='1', max='100000') {
+  return `<label class="field">${label}<input type="number" name="${name}" value="${value}" min="${min}" max="${max}" step="${step}" required></label>`;
+}
+
+function detail(id) {
+  const row = energyRows().find((entry)=>entry.space.id===id);
+  if (!row) return;
+  showDialog(id+' · '+row.space.name, `<p class="muted">${app.filters.start} 至 ${app.filters.end}</p>
+    <p class="gap-top"><strong>${format(row.use)} / ${format(row.limit)} kWh</strong> <span class="muted">用电 / 区间定额</span></p>
+    <ul>${periodDays().map((day)=>`<li class="row"><span>11 月 ${day} 日</span><strong>${format(dailyUse(row.space,day))} kWh</strong></li>`).join('')}</ul>`);
+}
+
+function exportCsv() {
+  const rows = energyRows();
+  if (!rows.length) return flash('当前查询没有可导出的数据。');
+  const list = [['空间编号','空间名称','功能类型','起始日期','结束日期','用电 kWh','折算定额 kWh','是否超额'],
+    ...rows.map(({space,use,limit})=>[space.id,space.name,space.type,app.filters.start,app.filters.end,use,limit,use>limit?'是':'否'])];
+  const csv = list.map((row)=>row.map((cell)=>'"'+String(cell).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  if (app.csvUrl) URL.revokeObjectURL(app.csvUrl);
+  app.csvUrl = URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
+  showDialog('导出用电明细', `<div class="stack"><p class="muted">共 ${rows.length} 条。手机无法下载时可复制表格内容。</p>
+    <label class="field">CSV 预览<textarea id="csv-content" readonly>${escapeHtml(csv)}</textarea></label>
+    <div class="actions"><a class="primary download" href="${app.csvUrl}" download="教学楼用电明细.csv">下载 CSV</a>${control('复制内容','copy-csv')}</div></div>`);
+}
+
+async function copyCsv() {
+  const field = dialogBody.querySelector('#csv-content');
+  if (!field) return;
+  try {
+    await navigator.clipboard.writeText(field.value);
+    flash('已复制 CSV 内容。');
+  } catch {
+    field.focus();
+    field.select();
+    field.setSelectionRange(0, field.value.length);
+    flash('已选中内容，可长按复制。');
+  }
+}
+
+function toggleDevice(device, on, source) {
+  if (!device || device.protected || device.on===on) return false;
+  const before = device.on;
+  device.on = on;
+  log({id:idFor('L'), device:device.id, before, after:on,
+    message:`${device.space} · ${device.name}${on?'开启':'关闭'}（${source}）`});
+  return true;
+}
+
+function canUndo(event) {
+  const device = byDevice(event.device);
+  return event.id && !event.undone && !device?.protected &&
+    device?.on===event.after && app.data.logs.find((entry)=>entry.device===event.device)===event;
+}
+
+function undo(id) {
+  const event = app.data.logs.find((entry)=>entry.id===id);
+  const device = event && byDevice(event.device);
+  if (!allowed(bySpace(device?.space)) || !canUndo(event)) return;
+  device.on = event.before;
+  event.undone = true;
+  log({device:device.id,message:`${device.space} · ${device.name}撤销上次操作`});
+  update('已撤销设备操作。');
+}
+
+function showRules() {
+  if (app.role!=='admin') return;
+  showDialog('智能规则', `<p class="muted">规则同时匹配空间类型、设备类型和空间。修改后可手动运行模拟巡检。</p>
+    ${app.data.rules.map((rule)=>`<div class="rule split"><div><h3>${rule.action==='power'?'无人自动断电':'电表零读数上报'}</h3><p class="muted">${rule.type==='all'?'全部空间类型':rule.type} · ${rule.kind==='all'?'全部设备类型':rule.kind} · ${rule.space==='all'?'全部空间':rule.space}</p><p class="muted">阈值 ${rule.threshold} ${rule.action==='power'?'分钟':'小时'} · ${rule.enabled?'已启用':'已停用'}</p></div>${control('编辑','rule-edit',rule.id)}</div>`).join('')}`);
+}
+
+function ruleEditor(id) {
+  const rule = app.data.rules.find((r)=>r.id===id);
+  if (app.role!=='admin'||!rule) return;
+  const power = rule.action==='power';
+  showDialog(power?'编辑无人断电规则':'编辑零读数上报规则', editForm('rule',id,`
+    <label class="field">启用状态<select name="enabled">${options([['on','已启用'],['off','已停用']],rule.enabled?'on':'off')}</select></label>
+    <div class="form-grid"><label class="field">空间类型<select name="type">${options([['all','全部空间类型'],...spaceTypes.map((item)=>[item,item])],rule.type)}</select></label>
+    <label class="field">设备类型<select name="kind">${options(power?[['all','全部设备类型'],...deviceTypes.filter((item)=>item!=='电表').map((item)=>[item,item])]:[['电表','电表']],rule.kind)}</select></label></div>
+    <label class="field">空间编号<select name="space">${options([['all','全部空间'],...app.data.spaces.map((item)=>[item.id,item.id+' · '+item.name])],rule.space)}</select></label>
+    ${numberField(power?'持续无人（分钟）':'持续零读数（小时）','threshold',rule.threshold,'1','1',power?'120':'168')}`));
+}
+
+function scan(sample=false) {
+  if (app.role!=='admin') return;
+  const rules = sample ? defaultRules : app.data.rules;
+  const devices = sample ? app.data.devices.filter((device)=>device.space===scanRoom) : app.data.devices;
+  const activeFault = (fault, device) => fault.device===device.id && !['closed','dismissed'].includes(fault.state);
+  let linked;
+  let poweredOff = 0;
+  let detected = 0;
+  for (const rule of rules.filter((entry)=>entry.enabled)) {
+    for (const device of devices) {
+      const space = bySpace(device.space);
+      if ((rule.type!=='all' && rule.type!==space.type) ||
+          (rule.space!=='all' && rule.space!==space.id) ||
+          (rule.kind!=='all' && rule.kind!==device.kind)) continue;
+      if (rule.action==='power' && space.people===0 && space.idle>=rule.threshold) {
+        if (toggleDevice(device,false,'模拟无人断电')) poweredOff++;
+      }
+      if (rule.action!=='fault' || !(device.zeroHours>=rule.threshold)) continue;
+      const existing = app.data.faults.find((fault)=>sample?activeFault(fault,device):fault.device===device.id);
+      if (existing) {
+        if (sample) linked = existing;
+        continue;
+      }
+      const fault = {id:idFor('F'),device:device.id,space:space.id,state:'new',time:stamp(),
+        description:`分项电表已持续 ${device.zeroHours} 小时为零读数，请确认设备与采集链路。`};
+      app.data.faults.unshift(fault);
+      if (sample) linked = fault;
+      detected++;
+    }
+  }
+  if (sample && linked) {
+    app.data.journey.faultId = linked.id;
+    app.data.journey.faultChecked = false;
+  }
+  const message = `模拟巡检完成，关闭 ${poweredOff} 台设备，新增 ${detected} 条异常。`;
+  update(sample&&linked&&!detected?message+' 已接续 D201 的现有异常。':message);
+}
+
+function quotaEditor(id) {
+  const space = bySpace(id);
+  if (app.role!=='admin'||!space) return;
+  showDialog(id+' · 编辑月定额', editForm('quota',id,`
+    <p class="muted">类型默认定额为 ${format(app.data.bases[space.type])} kWh。</p>
+    ${numberField('空间专属定额（kWh）','quota',quota(space))}
+    ${app.data.overrides[id]!==undefined?control('恢复类型默认','default-quota',id):''}`));
+}
+
+function defaultEditor() {
+  if (app.role!=='admin') return;
+  showDialog('类型默认月定额', editForm('bases','',`<div class="form-grid">${spaceTypes.map((type)=>numberField(type+'（kWh）',type,app.data.bases[type])).join('')}</div>`));
+}
+
+function requestEditor(target='', previous=null) {
+  if (app.role!=='owner') return;
+  const choices = visibleSpaces();
+  const space = choices.find((entry)=>entry.id===target);
+  const requestSpaces = space ? [space] : choices;
+  const current = space && quota(space);
+  const example = current>=99940?round(current-60):round(current+60);
+  const reason = previous?.reason ?? (space?'增加晚间教学时段，照明与空调的运行时间预计延长。':'');
+  showDialog('申请月定额', editForm('request',space?.id||'',`
+    ${previous?.reply?`<p class="return-note message">上次审批意见：${escapeHtml(previous.reply)}</p>`:''}
+    <label class="field">负责空间<select name="space">${options(requestSpaces.map((entry)=>[entry.id,`${entry.id} · 当前 ${format(quota(entry))} kWh`]),space?.id)}</select></label>
+    ${numberField('申请定额（kWh）','quota',previous?.quota ?? (space?example:''))}
+    <label class="field">申请理由<textarea name="reason" maxlength="240" required placeholder="说明用电变化和申请依据">${escapeHtml(reason)}</textarea></label>`,'提交申请'));
+}
+
+function reviewQuota(id) {
+  const r = byRequest(id);
+  if (app.role!=='admin'||r?.state!=='new') return;
+  showDialog(r.space+' · 定额审批', editForm('approve',id,`
+    <p>当前月定额 <strong>${format(quota(bySpace(r.space)))} kWh</strong> · 申请 <strong>${format(r.quota)} kWh</strong></p>
+    <p class="muted message">理由：${escapeHtml(r.reason)}</p>
+    <label class="field">审批结果<select name="decision"><option value="approved">同意</option><option value="rejected">拒绝</option></select></label>
+    <label class="field">审批意见<textarea name="reply" maxlength="240" placeholder="拒绝时须填写理由"></textarea></label>`,'确认审批'));
+}
+
+function quotaReceipt(id) {
+  const request = byRequest(id);
+  const space = bySpace(request?.space);
+  if (!allowed(space) || request.state==='new') return;
+  showDialog(request.space+' · 定额审批回执', `<div class="stack">
+    <p>${tag(requestLabel(request),request.state==='rejected'?'warn':'')}</p>
+    <p>申请时月定额 <strong>${format(request.before)} kWh</strong> · 申请值 <strong>${format(request.quota)} kWh</strong></p>
+    <p>当前月定额 <strong>${format(quota(space))} kWh</strong></p>
+    ${request.reply?`<p class="message">审批意见：${escapeHtml(request.reply)}</p>`:''}
+    ${request.updated?`<p class="muted">${escapeHtml(request.updated)}</p>`:''}
+    ${app.role==='owner'&&request.state==='rejected'?control('按意见重新申请','reapply',id,'primary'):''}
+  </div>`);
+}
+
+function faultEditor(id) {
+  const fault = byFault(id);
+  if (!fault || (app.role==='tech'&&!['assigned','review','closed'].includes(fault.state)) || app.role==='owner') return;
+  const device = byDevice(fault.device);
+  const repair = fault.repair;
+  const history = fault.history || [];
+  const summary = `<div class="stack"><p>${escapeHtml(fault.description)}</p><p class="muted">${escapeHtml(fault.id)} · ${device.model} · ${escapeHtml(fault.time)} · ${faultLabels[fault.state]}</p>
+    ${!history.length && fault.returnNote?`<p class="muted message">退回意见：${escapeHtml(fault.returnNote)}</p>`:''}
+    ${!history.some((entry)=>entry.label==='提交维修回执') && repair?`<p class="message"><strong>${repair.fixed?'已修复':'未修复'}</strong> · ${escapeHtml(repair.notes)} · 费用 ${format(repair.cost)} 元</p>`:''}
+    ${repair?.photo?`<img class="repair-photo" alt="最近一次维修回执照片" src="${escapeHtml(repair.photo)}">`:''}
+    ${history.length?`<section><h3>处理记录</h3><ul>${history.map((entry)=>`<li class="rule"><strong>${escapeHtml(entry.label)}</strong><p class="muted">${escapeHtml(entry.time)}</p>${entry.note?`<p class="message">${escapeHtml(entry.note)}</p>`:''}</li>`).join('')}</ul></section>`:''}</div>`;
+  let next = '';
+  if (app.role==='admin' && fault.state==='new') {
+    next = `<div class="actions gap-top">${control('排除异常','dismiss',id)}${control('确认并派单','assign',id,'primary')}</div>`;
+  }
+  if (app.role==='admin' && fault.state==='assigned') {
+    next = `<div class="actions gap-top">${control('去维修填报','handoff',id,'primary')}</div>`;
+  }
+  if (app.role==='tech' && fault.state==='assigned') {
+    next = `<div class="gap-top">${editForm('repair',id,`
+      <label class="field">维修结果<select name="result"><option value="fixed">已修复</option><option value="open">未修复</option></select></label>
+      <label class="field">维修说明<textarea name="notes" maxlength="240" required placeholder="写明处理措施，或未修复原因"></textarea></label>
+      <div>${control('填入示例说明','fill-repair',id)}</div>
+      ${numberField('费用（元）','cost',0,'.01','0')}
+      <label class="field">维修照片（选填）<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"><span class="hint">体验版仅保存于本机，请使用示例照片。</span></label>`,'提交维修回执')}</div>`;
+  }
+  if (app.role==='admin' && fault.state==='review') {
+    next = `<div class="gap-top">${editForm('verify',id,`
+      <label class="field">复核结果<select name="decision">${repair?.fixed?'<option value="closed">复核通过并结单</option>':''}<option value="assigned">退回维修科</option></select></label>
+      <label class="field">复核意见<textarea name="notes" maxlength="240" placeholder="退回时须填写原因"></textarea></label>`,'确认复核')}</div>`;
+  }
+  showDialog(fault.space+' · '+device.name, summary+next);
+}
+
+function handoff(id) {
+  const fault = byFault(id);
+  if (!fault) return;
+  if (app.role==='admin'&&fault.state==='assigned') {
+    showPage('tech','jobs');
+  } else if (app.role==='tech'&&fault.state==='review') {
+    showPage('admin','inbox');
+  } else return;
+  faultEditor(id);
+}
+
+function newPractice() {
+  if (app.role!=='tech') return;
+  const fault = practiceOrder(idFor('F'));
+  app.data.faults.unshift(fault);
+  update('已新增一张待维修练习工单。');
+  faultEditor(fault.id);
+}
+
+async function smallPhoto(file) {
+  if (!file?.size) return '';
+  if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size>12_000_000) throw new Error('请选择 12 MB 以内的 JPG、PNG 或 WebP 照片。');
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    await new Promise((resolve,reject)=>{
+      img.onload = resolve;
+      img.onerror = reject;
+      img.src = url;
+    });
+    const scale = Math.min(1,720/Math.max(img.naturalWidth,img.naturalHeight));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1,Math.round(img.naturalWidth*scale));
+    canvas.height = Math.max(1,Math.round(img.naturalHeight*scale));
+    canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+    return canvas.toDataURL('image/jpeg',.72);
+  } catch {
+    throw new Error('无法读取照片，请重新选择。');
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+function validQuota(amount) {
+  return Number.isFinite(amount) && amount>=1 && amount<=100000 && round(amount)===amount;
+}
+
+function saveRule(form, id, data) {
+  const rule = app.data.rules.find((entry)=>entry.id===id);
+  if (app.role!=='admin'||!rule) return;
+  const {type,kind,space} = data;
+  const threshold = Number(data.threshold);
+  const power = rule.action==='power';
+  const kinds = power ? ['all', ...deviceTypes.filter((item)=>item!=='电表')] : ['电表'];
+  if ((!spaceTypes.includes(type) && type!=='all') || !kinds.includes(kind) ||
+      (space!=='all' && !bySpace(space)) || !['on','off'].includes(data.enabled) ||
+      !Number.isInteger(threshold) || threshold<1 || threshold>(power?120:168)) {
+    return showError(form,'请填写有效的规则条件。');
+  }
+  if (space!=='all' && type!=='all' && bySpace(space).type!==type) {
+    return showError(form,'所选空间和空间类型不匹配，请修改。');
+  }
+  Object.assign(rule,{type,kind,space,threshold,enabled:data.enabled==='on'});
+  update('已保存智能规则。');
+}
+
+function submitQuota(form, id, data, kind) {
+  const value = Number(data.quota);
+  if (kind==='bases' && app.role==='admin') {
+    const matches = spaceTypes.map((type)=>[type,Number(data[type])]);
+    if (!matches.every(([,amount])=>validQuota(amount))) return showError(form,'请填写有效定额。');
+    app.data.bases = Object.fromEntries(matches);
+    return update('已保存类型默认定额。');
+  }
+  if (!validQuota(value)) return showError(form,'请填写有效定额。');
+  if (kind==='quota' && app.role==='admin' && bySpace(id)) {
+    app.data.overrides[id] = value;
+    return update('已更新空间定额。');
+  }
+  if (kind==='request' && app.role==='owner') {
+    const space = bySpace(data.space);
+    if (!allowed(space)) return showError(form,'请选择本人负责的空间。');
+    if (id && id!==space.id) return showError(form,'这笔申请须使用指定的负责空间。');
+    const reason = data.reason?.trim();
+    if (!reason) return showError(form,'请填写申请理由。');
+    if (value===quota(space)) return showError(form,'申请值与当前定额相同，请修改。');
+    if (pendingQuota(space.id)) {
+      return showError(form,'该空间已有待审批的定额申请。');
+    }
+    const request = {id:idFor('Q'),space:space.id,quota:value,before:quota(space),reason,state:'new',time:stamp()};
+    app.data.requests.unshift(request);
+    const progress = app.data.journey;
+    const tracked = byRequest(progress?.requestId);
+    if (progress?.mode==='quota' && progress.quotaViewed && space.id===quotaRoom && (!tracked || tracked.state==='rejected')) {
+      progress.requestId = request.id;
+      progress.quotaChecked = false;
+    }
+    return update('申请已提交，等待管理者审批。');
+  }
+}
+
+function decideQuota(form, id, data) {
+  const request = app.data.requests.find((entry)=>entry.id===id);
+  if (app.role!=='admin'||request?.state!=='new'||!['approved','rejected'].includes(data.decision)) return;
+  const reply = data.reply?.trim();
+  if (data.decision==='rejected'&&!reply) return showError(form,'拒绝申请时请填写理由。');
+  request.state = data.decision;
+  request.reply = reply;
+  request.updated = stamp();
+  if (request.state==='approved') app.data.overrides[request.space] = request.quota;
+  update(request.state==='approved'?'已同意申请，空间定额已更新。':'已拒绝申请并记录原因。');
+}
+
+function setFault(id, state) {
+  const fault = app.data.faults.find((entry)=>entry.id===id);
+  if (app.role!=='admin'||fault?.state!=='new') return;
+  fault.state = state;
+  appendFaultHistory(fault,state==='assigned'?'确认并派单':'排除异常');
+  update(state==='assigned'?'已派给维修科。':'已排除异常。');
+}
+
+function appendFaultHistory(fault, label, note='') {
+  fault.updated = stamp();
+  (fault.history ??= []).unshift({label,note,time:fault.updated});
+}
+
+async function submitRepair(form, id, data) {
+  const fault = app.data.faults.find((entry)=>entry.id===id);
+  if (app.role!=='tech'||fault?.state!=='assigned'||!['fixed','open'].includes(data.result)) return;
+  const notes = data.notes?.trim();
+  const cost = Number(data.cost);
+  if (!notes) return showError(form,'请填写维修说明。');
+  if (!Number.isFinite(cost)||cost<0||cost>100000) return showError(form,'请填写有效费用。');
+  const submit = form.querySelector('[type=submit]');
+  submit.disabled = true;
+  let photo;
+  try {
+    photo = await smallPhoto(data.photo);
+  } catch (error) {
+    showError(form,error.message);
+    submit.disabled = false;
+    return;
+  }
+  if (!form.isConnected||app.role!=='tech'||fault.state!=='assigned'||!app.data.faults.includes(fault)) return;
+  fault.repair = {fixed:data.result==='fixed',notes,cost,photo,time:stamp()};
+  fault.state = 'review';
+  appendFaultHistory(fault,'提交维修回执',`${fault.repair.fixed?'已修复':'未修复'} · ${notes} · 费用 ${format(cost)} 元`);
+  update('已提交维修回执，等待管理者复核。');
+}
+
+function verifyRepair(form, id, data) {
+  const fault = app.data.faults.find((entry)=>entry.id===id);
+  if (app.role!=='admin'||fault?.state!=='review') return;
+  const notes = data.notes?.trim();
+  if (data.decision==='assigned') {
+    if (!notes) return showError(form,'退回维修科时请填写原因。');
+    fault.returnNote = notes;
+  } else if (data.decision==='closed' && fault.repair.fixed) {
+    delete fault.returnNote;
+  } else {
+    return showError(form,'未修复的工单需退回维修科。');
+  }
+  fault.state = data.decision;
+  appendFaultHistory(fault,fault.state==='closed'?'复核结单':'退回维修科',notes);
+  update(fault.state==='closed'?'复核完成，工单已结单。':'已退回维修科。');
+}
+
+const handlers = {
+  close:closeDialog, detail, export:exportCsv, 'copy-csv':copyCsv, undo,
+  'run-rules':()=>scan(), rules:showRules, 'rule-edit':ruleEditor,
+  quota:quotaEditor, base:defaultEditor, request:()=>requestEditor(), approve:reviewQuota, 'quota-receipt':quotaReceipt,
+  'reapply':(id)=>{
+    const previous = byRequest(id);
+    if (app.role==='owner' && previous?.state==='rejected' && allowed(bySpace(previous.space))) requestEditor(previous.space,previous);
+  },
+  fault:faultEditor, assign:(id)=>setFault(id,'assigned'), dismiss:(id)=>setFault(id,'dismissed'),
+  handoff, practice:newPractice,
+  'fill-repair':(id)=>{
+    const fault = byFault(id);
+    const form = dialogBody.querySelector('[data-form="repair"]');
+    if (app.role!=='tech' || !fault || form?.dataset.id!==id) return;
+    const notes = form.elements.notes;
+    if (!notes.value.trim()) {
+      const fixed = form.elements.result.value==='fixed';
+      const meter = byDevice(fault.device).kind==='电表';
+      notes.value = fixed
+        ? (meter?'复位采集模块，已恢复读数并连续复测。':'完成滤网清洁，试运行时出风与温度正常。')
+        : (meter?'现场确认采集模块无响应，待更换备件。':'发现出风异常，待检查风机与控制板。');
+    }
+    notes.focus();
+  },
+  'journey-start':(mode)=>chooseJourney(mode),
+  'journey-restart':(mode)=>chooseJourney(mode,true),
+  'journey-next':advanceJourney,
+  'journey-hide':()=>{
+    const mode = app.data.journey.mode;
+    delete app.data.journey.mode;
+    persist();
+    renderJourney();
+    journeyPanel.querySelector(`[data-id="${mode}"]`)?.focus({preventScroll:true});
+  },
+  navigate:(page)=>{
+    if (!rolePages[app.role].includes(page)) return;
+    app.page = page;
+    render();
+    nav.querySelector('[aria-current]')?.focus({preventScroll:true});
+  },
+  toggle:(id)=>{
+    const device = byDevice(id);
+    if (allowed(bySpace(device?.space)) && toggleDevice(device,!device.on,'手动模拟')) update('设备状态已更新。');
+  },
+  'default-quota':(id)=>{
+    if (app.role!=='admin') return;
+    delete app.data.overrides[id];
+    update('已恢复类型默认定额。');
+  },
+  'confirm-reset':()=>{
+    app.data = seed();
+    app.filters = {start:sampleStart,end:sampleEnd,building:'all',search:''};
+    app.buildFilter = 'all';
+    app.role = 'admin';
+    app.page = 'overview';
+    update('示例数据已重置。');
+  }
+};
+
+document.addEventListener('click',(event)=>{
+  if (event.target===overlay) return closeDialog();
+  const button = event.target.closest('button[data-action]');
+  if (button && Object.hasOwn(handlers,button.dataset.action)) handlers[button.dataset.action](button.dataset.id);
+});
+
+document.addEventListener('keydown',(event)=>{
+  if (overlay.hidden) return;
+  if (event.key==='Escape') closeDialog();
+  if (event.key!=='Tab') return;
+  const elements = [...dialog.querySelectorAll('button:not(:disabled), a[href], input, select, textarea')];
+  const [first] = elements;
+  const last = elements.at(-1);
+  if (event.shiftKey && (document.activeElement===first || document.activeElement===dialog)) {
+    event.preventDefault();
+    last?.focus();
+  } else if (!event.shiftKey && document.activeElement===last) {
+    event.preventDefault();
+    first?.focus();
+  }
+});
+
+document.addEventListener('submit',(event)=>{
+  const form = event.target;
+  const kind = form.dataset.form;
+  if (form.id!=='filters' && !kind) return;
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+  const id = form.dataset.id;
+  if (form.id==='filters') {
+    const {start,end,building,search} = data;
+    if (start>end || start<sampleStart || end>sampleEnd) return showError(form,'请选择 2026 年 11 月内有效的起止日期。');
+    app.filters = {start,end,building,search};
+    render();
+    main.querySelector('form [type=submit]').focus({preventScroll:true});
+    flash('已更新查询结果。');
+  } else if (kind==='rule') {
+    saveRule(form,id,data);
+  } else if (['quota','bases','request'].includes(kind)) {
+    submitQuota(form,id,data,kind);
+  } else if (kind==='approve') {
+    decideQuota(form,id,data);
+  } else if (kind==='repair') {
+    void submitRepair(form,id,data);
+  } else if (kind==='verify') {
+    verifyRepair(form,id,data);
+  }
+});
+
+document.addEventListener('change',(event)=>{
+  if (event.target===roleField) {
+    if (!Object.hasOwn(rolePages,roleField.value)) return;
+    showPage(roleField.value,rolePages[roleField.value][0]);
+  } else if (event.target.id==='device-building') {
+    app.buildFilter = event.target.value;
+    render();
+    main.querySelector('#device-building')?.focus({preventScroll:true});
+  } else if (event.target.closest('[data-form="request"]') && event.target.name==='space') {
+    const field = event.target.form.elements.quota;
+    field.placeholder = '当前 ' + format(quota(bySpace(event.target.value))) + ' kWh';
+  }
+});
+
+document.querySelector('#reset').addEventListener('click',()=>{
+  showDialog('重置示例数据', `<div class="stack"><p>清除当前浏览器里的定额修改、维修回执和设备操作记录，恢复初始示例。</p><div class="actions">${control('取消','close')}${control('确认重置','confirm-reset','','danger')}</div></div>`);
+});
+
+app.data = loadData();
+prepareSavedData();
+render();
+</script>
+</body>
+</html>
